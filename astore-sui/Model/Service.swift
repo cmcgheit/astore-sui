@@ -10,7 +10,7 @@ class Service {
     static let shared = Service()
     @Published var appArray = [FeedResult]()
     
-    // https://rss.itunes.apple.com/en-us
+    // https://rss.itunes.apple.com/api/v1/us/
     
     func searchApps(searchTerm: String, completion: @escaping ([Result], Error?) -> ()) {
         print("Fetching itunes apps from Service layer")
@@ -66,7 +66,7 @@ class Service {
     }
     
     func fetchTopFreeApps(completion: @escaping (AppGroup?, Error?) -> ()) {
-        guard let freeAppsURL = URL(string: "https://rss.itunes.apple.com/api/v1/us/ios-apps/top-free/all/50/explicit.json") else { return }
+        guard let freeAppsURL = URL(string: "https://rss.applemarketingtools.com/api/v2/us/apps/top-free/50/apps.json") else { return }
         
         URLSession.shared.dataTask(with: freeAppsURL) { data, resp, err in
             
@@ -91,7 +91,7 @@ class Service {
     }
     
     func fetchTopGrossingApps(completion: @escaping (AppGroup?, Error?) -> ()) {
-        guard let topGrossingURL = URL(string: "https://rss.itunes.apple.com/api/v1/us/ios-apps/top-grossing/all/50/explicit.json") else { return }
+        guard let topGrossingURL = URL(string: "https://itunes.apple.com/us/rss/topgrossingapplications/limit=50/json") else { return }
         
         URLSession.shared.dataTask(with: topGrossingURL) { data, resp, err in
             
@@ -115,7 +115,7 @@ class Service {
     }
     
     func fetchAppsWeLove(completion: @escaping (AppGroup?, Error?) -> ()) {
-        guard let url = URL(string: "https://rss.itunes.apple.com/api/v1/us/ios-apps/new-apps-we-love/all/50/explicit.json ") else { return }
+        guard let url = URL(string: "https://rss.applemarketingtools.com/api/v2/us/apps/top-paid/50/apps.json") else { return }
         
         URLSession.shared.dataTask(with: url) { data, resp, error in
             

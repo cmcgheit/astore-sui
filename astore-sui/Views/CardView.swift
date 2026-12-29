@@ -14,7 +14,7 @@ struct CardView: View {
         
         VStack {
         
-            ImageView(withURL: cardItem.artworkUrl100)
+            ImageView(withURL: cardItem.artworkUrl100 ?? "")
                 .aspectRatio(contentMode: .fit)
                 .matchedGeometryEffect(id: "image" + cardItem.id, in: animation, isSource: false)
                 .frame(width: UIScreen.main.bounds.width - 30)
@@ -23,7 +23,7 @@ struct CardView: View {
                                 
                 VStack(alignment: .leading, spacing: 6) {
                     
-                    ImageView(withURL: cardItem.artworkUrl100)
+                    ImageView(withURL: cardItem.artworkUrl100 ?? "")
                         .frame(width: 65, height: 65)
                         .cornerRadius(15)
                         

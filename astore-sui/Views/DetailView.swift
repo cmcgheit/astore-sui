@@ -19,7 +19,7 @@ struct DetailView: View {
                     
                     ZStack(alignment: Alignment(horizontal: .center, vertical: .top)) {
                         
-                        ImageView(withURL: detail.selectedItem.artworkUrl100)
+                        ImageView(withURL: detail.selectedItem.artworkUrl100 ?? "")
                             .aspectRatio(contentMode: .fill)
                             .matchedGeometryEffect(id: "image" + detail.selectedItem.id, in: animation)
                             .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height / 2.5)
@@ -59,7 +59,7 @@ struct DetailView: View {
                 
                 HStack {
                     
-                    ImageView(withURL: detail.selectedItem.artworkUrl100)
+                    ImageView(withURL: detail.selectedItem.artworkUrl100 ?? "")
                         .frame(width: 65, height: 65)
                         .cornerRadius(15)
                     

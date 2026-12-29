@@ -15,7 +15,16 @@ struct Feed: Decodable {
 }
 
 struct FeedResult: Decodable, Identifiable {
-    var id = UUID().uuidString
-    let name, artworkUrl100: String
+    let id: String
+    let name: String
+    let artistName: String?
+    let artworkUrl100: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case name
+        case artistName
+        case artworkUrl100
+    }
 }
 
